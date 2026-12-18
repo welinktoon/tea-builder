@@ -1,0 +1,16 @@
+// Локальная подборка фактов. Сведения о вкусе в интерфейсе — описания ингредиентов, а не медицинские утверждения.
+window.TEA_FACTS = [
+  { ids: ['black-tea','ceylon','assam','green-tea','gunpowder'], text: 'Чёрный и зелёный чай делают из одного растения — Camellia sinensis. Разница во многом связана с обработкой листа и степенью окисления.', source: 'Oregon State University', url: 'https://lpi.oregonstate.edu/mic/food-beverages/tea' },
+  { ids: ['sencha','jasmine'], text: 'Сенча и чай с жасмином относятся к зелёным чаям. Для зелёного чая листья нагревают, чтобы остановить окисление.', source: 'Tea and Herbal Association of Canada', url: 'https://www.tea.ca/learn/tea/tea-types/' },
+  { ids: ['earl-grey'], text: 'Характерный цитрусовый аромат Эрл Грею придаёт бергамот.', source: 'UK Tea & Infusions Association', url: 'https://tea.co.uk/news/article/new-research-highlights-teas-supporting-role-through-lifes-highs-and-lows-in-time-for-afternoon-tea-week' },
+  { ids: ['oolong','pu-erh','white-tea'], text: 'Улун, пуэр и белый чай, как чёрный и зелёный, делают из листьев чайного куста. Виды различаются способом обработки.', source: 'ISO 20715:2023', url: 'https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso%3A20715%3Aed-1%3Av1%3Aen' },
+  { ids: ['rooibos'], text: 'Ройбуш получают из южноафриканского растения семейства бобовых. Это травяной настой, а не лист чайного куста.', source: 'UK Tea & Infusions Association', url: 'https://tea.co.uk/about/infusions/1000' },
+  { ids: ['chamomile'], text: 'Для ромашкового настоя сушат цветочные корзинки растения.', source: 'UK Tea & Infusions Association', url: 'https://tea.co.uk/about/infusions' },
+  { ids: ['mate'], text: 'Мате делают из листьев падуба; в отличие от многих травяных настоев он содержит кофеин.', source: 'UK Tea & Infusions Association', url: 'https://tea.co.uk/faqs-about-infusions' },
+  { ids: ['buckwheat'], text: 'Гречишный чай, известный в Японии как соба-тя, готовят из обжаренных зёрен гречихи.', source: 'Japan Ministry of Land, Infrastructure, Transport and Tourism', url: 'https://www.mlit.go.jp/tagengo-db/common/001563072.pdf' },
+  { ids: ['hibiscus'], text: 'Каркаде готовят из ярко-красных чашечек гибискуса Hibiscus sabdariffa, а не из чайного листа.', source: 'UK Tea & Infusions Association', url: 'https://tea.co.uk/about/infusions/1000' },
+  { ids: ['ginger'], text: 'В чайной смеси используют корневище имбиря — подземную часть растения, которую часто называют корнем.', source: 'UK Tea & Infusions Association', url: 'https://tea.co.uk/about/infusions/1000' },
+  { ids: ['rosehip'], text: 'Шиповник — плод розы; в настоях используют высушенные плоды разных видов этого растения.', source: 'UK Tea & Infusions Association', url: 'https://tea.co.uk/about/infusions/1000' },
+  { ids: ['sea-buckthorn'], text: 'Облепиху ценят за очень яркий вкус ягод. Сок из них распространён в разных частях Европы и Азии.', source: 'Government of Ontario', url: 'https://www.ontario.ca/page/introduction-sea-buckthorn' },
+  { ids: ['ivan-tea','ivan-flowers'], text: 'Иван-чай делают из кипрея узколистного. Ботанически он отличается от чайного куста Camellia sinensis.', source: 'Royal Botanic Gardens, Kew', url: 'https://mpns.science.kew.org/mpns-portal/plantDetail?dbs=wcsCmp&plantId=2790112' }
+];

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f2e9">
+  <title>Конструктор авторского чая</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="mark" aria-hidden="true"><span class="mark-icon">✳</span> ЧАЙНАЯ<br><strong>МАСТЕРСКАЯ</strong></div>
+      <div class="headings"><h1>Конструктор авторского&nbsp;чая</h1><p><span id="stepCount">Шаг 1 из 3</span><span id="stepTitle">Выберите состав</span></p></div>
+    </header>
+    <div class="stepper" aria-label="Прогресс"><span class="active"></span><span></span><span></span></div>
+    <section id="step1" class="step" aria-labelledby="stepTitle">
+      <div class="section-label"><h2>Основа</h2></div>
+      <div id="bases" class="cards"></div>
+      <div class="section-label"><h2>Добавки</h2></div>
+      <div id="additions" class="cards"></div>
+    </section>
+    <section id="step2" class="step hidden" aria-label="Пропорции">
+      <div class="mix-layout">
+        <div class="visual"><div id="chart2" class="chart"></div></div>
+        <div class="panel"><h2>Ваш состав</h2><p id="ratioTip" class="ratio-tip"></p><div id="sliders" class="sliders"></div><div class="sum">Итого <strong id="sum">100%</strong></div><div id="step2Suggestions" class="step2-suggestions"></div></div>
+      </div>
+    </section>
+    <section id="step3" class="step hidden" aria-label="Ваш чай">
+      <div class="mix-layout">
+        <div class="visual result-visual">
+          <div id="chart3" class="chart"></div>
+        </div>
+        <div class="brew-panel">
+            <h3>Как заварить</h3>
+            <div class="volume-options" role="group" aria-label="Объём посуды">
+              <button type="button" data-volume="250" aria-pressed="true">Чашка · 250 мл</button>
+              <button type="button" data-volume="400" aria-pressed="false">Кружка · 400 мл</button>
+              <button type="button" data-volume="800" aria-pressed="false">Чайник · 800 мл</button>
+            </div>
+            <div class="brew-summary">
+              <div><span>Вода</span><strong id="waterAmount"></strong></div>
+              <div><span>Сухая смесь</span><strong id="teaAmount"></strong></div>
+              <div><span>Температура</span><strong id="brewTemperature"></strong></div>
+              <div><span>Настаивать</span><strong id="brewTime"></strong></div>
+            </div>
+            <div id="ingredientGrams" class="ingredient-grams"></div>
+            <p class="brew-hint">Взвесьте сухую смесь, залейте водой и удалите листья после настаивания.</p>
+        </div>
+        <div class="result">
+          <h2>Ваш авторский чай</h2>
+          <div id="resultList" class="result-list"></div>
+          <p id="taste"></p>
+          <div id="properties" class="properties"></div>
+          <div class="fact"><span>Интересный факт</span><p id="factText"></p></div>
+        </div>
+        <div class="variants-panel">
+          <div class="variants-section"><h2>Ваши прошлые варианты</h2><div id="pastVariants" class="variant-list"></div></div>
+          <div class="variants-section"><h2>Рекомендованные варианты</h2><div id="recommendedVariants" class="variant-list recommended-list"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bottom"><div id="bottomInner" class="bottom-inner"><div id="miniChart" class="mini-chart" aria-hidden="true"></div><div class="selection"><strong id="selectionCount">Пока ничего не выбрано</strong><span id="selectionNames">Начните с чайной основы</span></div><button id="backFooter" class="back-footer" type="button" hidden></button><button id="next" class="next" type="button" disabled>Далее</button></div></footer>
+  <script src="facts.js"></script><script src="script.js"></script>
+</body>
+</html>
