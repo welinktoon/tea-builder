@@ -96,7 +96,7 @@ function blendUrl(blend){
 }
 function variantCard(blend,title){
   const lead=blend.ids.find(id=>byId[id].group==='base');
-  return `<span class="variant-photo"><img src="assets/${lead}.png" alt="" loading="lazy"></span><span class="variant-copy"><strong>${title}</strong><small>${blend.ids.map(id=>`${byId[id].name} ${blend.ratios[id]}%`).join(' · ')}</small></span><span class="variant-open" aria-hidden="true">Открыть</span>`;
+  return `<span class="variant-photo"><img src="assets/${lead}.jpg" alt="" loading="lazy"></span><span class="variant-copy"><strong>${title}</strong><small>${blend.ids.map(id=>`${byId[id].name} ${blend.ratios[id]}%`).join(' · ')}</small></span><span class="variant-open" aria-hidden="true">Открыть</span>`;
 }
 function renderVariants(){
   const current=blendKey({ids:selected,ratios});
@@ -115,7 +115,7 @@ const icons = {
 
 function renderCards(){
   for(const [group,container] of [['base',$('bases')],['add',$('additions')]]){
-    container.innerHTML = ingredients.filter(i=>i.group===group).map(i=>`<button class="card ${selected.includes(i.id)?'selected':''}" type="button" data-id="${i.id}" aria-pressed="${selected.includes(i.id)}" style="--tint:${i.tint}"><span class="card-name">${i.name}</span><img src="assets/${i.id}.png" alt="" loading="lazy"><span class="badge" aria-hidden="true">${selected.includes(i.id)?icons.check:icons.plus}</span></button>`).join('');
+    container.innerHTML = ingredients.filter(i=>i.group===group).map(i=>`<button class="card ${selected.includes(i.id)?'selected':''}" type="button" data-id="${i.id}" aria-pressed="${selected.includes(i.id)}" style="--tint:${i.tint}"><span class="card-name">${i.name}</span><img src="assets/${i.id}.jpg" alt="" loading="lazy"><span class="badge" aria-hidden="true">${selected.includes(i.id)?icons.check:icons.plus}</span></button>`).join('');
   }
   document.querySelectorAll('.card').forEach(button=>{
     button.addEventListener('click',()=>toggle(button.dataset.id));
@@ -247,7 +247,7 @@ function chartSvg(prefix){
     const size=ratios[id]/100*360;
     const shape=wedge(250,250,222,angle,angle+size);
     defs+=`<clipPath id="${prefix}-slice-${j}" clipPathUnits="userSpaceOnUse">${shape}</clipPath>`;
-    parts+=`<g clip-path="url(#${prefix}-slice-${j})"><image href="assets/${id}.png" x="28" y="28" width="444" height="444" preserveAspectRatio="xMidYMid slice"/><rect x="28" y="28" width="444" height="444" fill="${byId[id].color}" opacity=".1"/></g>`;
+    parts+=`<g clip-path="url(#${prefix}-slice-${j})"><image href="assets/${id}.jpg" x="28" y="28" width="444" height="444" preserveAspectRatio="xMidYMid slice"/><rect x="28" y="28" width="444" height="444" fill="${byId[id].color}" opacity=".1"/></g>`;
     if(selected.length>1){
       const a=angle*Math.PI/180-Math.PI/2;
       lines+=`<line x1="250" y1="250" x2="${250+222*Math.cos(a)}" y2="${250+222*Math.sin(a)}" stroke="white" stroke-width="6"/>`;
@@ -319,12 +319,13 @@ function renderBrew(){
   const [temperature,time]=anchor.profile;
   document.querySelectorAll('.volume-options button').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.volume)===volume)));
   $('waterAmount').textContent=`${volume} мл`;
-  $('teaAmount').textContent=`${(volume/100).toLocaleString('ru-RU',{maximumFractionDigits:1})} г`;
+  const totalCentigrams=Math.round(volume*1.25);
+  $('teaAmount').textContent=`${(totalCentigrams/100).toLocaleString('ru-RU',{maximumFractionDigits:2})} г`;
   $('brewTemperature').textContent=`${temperature} °C`;
   $('brewTime').textContent=time;
-  const parts=selected.map((id,index)=>({id,index,raw:volume*ratios[id]/100}));
+  const parts=selected.map((id,index)=>({id,index,raw:totalCentigrams*ratios[id]/100}));
   const centigrams=parts.map(part=>Math.floor(part.raw));
-  let remainder=volume-centigrams.reduce((sum,n)=>sum+n,0);
+  let remainder=totalCentigrams-centigrams.reduce((sum,n)=>sum+n,0);
   const byRemainder=[...parts].sort((a,b)=>(b.raw-Math.floor(b.raw))-(a.raw-Math.floor(a.raw)));
   for(let i=0;i<remainder;i++)centigrams[byRemainder[i].index]++;
   $('ingredientGrams').innerHTML=selected.map((id,index)=>`<div><span>${byId[id].name}</span><strong>${(centigrams[index]/100).toFixed(2).replace('.',',')} г</strong></div>`).join('');
